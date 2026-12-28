@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pisahkan instrumen (simulasi) · Demo Moelyana Music Editing</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1C2026">
+<link rel="icon" type="image/png" href="./img/favicon.png">
+<link rel="stylesheet" href="./css/app.css">
+<link rel="stylesheet" href="./css/demo.css">
+<style>
+  /* Halaman pemisah: satu kolom berurutan, gaya panel DAW Moelyana Music Editing. */
+  body{background:var(--stage)}
+  .ps{max-width:900px;margin:0 auto;padding:clamp(16px,4vw,36px) clamp(14px,4vw,26px) 0;display:grid;gap:16px}
+  .ps-kepala{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .ps-kepala h1{font-size:clamp(28px,5vw,40px);flex:1;min-width:0}
+  .ps-kepala h1 small{display:block;font:500 16px/1.3 var(--f-b);color:var(--mut);letter-spacing:0;margin-top:4px}
+  .ps .langkah{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px}
+  .ps h2{font:600 20px/1.1 var(--f-h);display:flex;gap:10px;align-items:center}
+  .ps h2 .no{width:26px;height:26px;border-radius:50%;background:var(--raised);display:grid;place-items:center;font-size:14px}
+  .faktas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+  .fakta{background:var(--bg);border:1px solid var(--line-soft);border-radius:var(--r-sm);padding:9px 12px;display:grid;gap:2px;min-width:0}
+  .fakta span{font-size:12px;color:var(--mut)}.fakta b{font-weight:600;overflow-wrap:anywhere}.fakta.kurang b{color:var(--warn)}
+  .bar{display:grid;gap:6px}.bar>div{height:10px;border-radius:6px;background:var(--bg);border:1px solid var(--line-soft);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--play);transition:width .25s ease}.bar small{color:var(--mut);font-variant-numeric:tabular-nums}
+  .baris{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .stem{display:grid;grid-template-columns:auto minmax(0,150px) minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line-soft);border-left:3px solid var(--c);border-radius:var(--r-sm);padding:8px 12px}
+  .stem b{display:block}.stem small{color:var(--mut);font-size:12px}
+  .stem audio{width:100%;height:36px}
+  .stem input[type=checkbox]{width:20px;height:20px;accent-color:var(--play)}
+  .status{margin:0;color:var(--mut)}.status.ok{color:var(--play)}.status.bad{color:var(--rec-hi)}
+  @media (max-width:640px){.stem{grid-template-columns:auto minmax(0,1fr)}.stem audio{grid-column:1/-1}.stem .kanan{grid-column:1/-1}}
+</style>
+<style>.stem{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border:1px solid var(--line-soft);border-radius:var(--r);background:var(--raised)}.stem b{flex:1 1 110px}.stem audio{flex:1 1 240px;height:40px;max-width:100%}.stem input{width:22px;height:22px;accent-color:var(--play)}</style>
+</head>
+<body>
+<div class="demo-bar" role="note"><b>DEMO</b><span>Simulasi: hasil pemisahan sudah disiapkan</span></div>
+<main class="ps">
+  <div class="ps-kepala"><a class="btn hantu kotak" data-kembali href="./#/lagu" aria-label="Kembali ke lagu"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></a>
+    <h1>Pisahkan instrumen<small data-judul>Memuat lagu…</small></h1></div>
+  <section class="langkah"><h2><span class="no">1</span>Tentang simulasi ini</h2>
+    <div class="info"><div>Di versi penuh, AI HT-Demucs memisahkan lagu apa pun langsung di laptop Anda (unduhan 285 MB, 20–40 menit per lagu di CPU). Di demo ini alurnya sama, tetapi hasilnya sudah disiapkan supaya langsung bisa dicoba.</div></div></section>
+  <section class="langkah"><h2><span class="no">2</span>Lagu</h2>
+    <div class="form"><label class="f"><span>Track yang dipisah</span><select class="in" data-track><option>–</option></select></label>
+      <div class="baris"><button class="btn utama" data-mulai disabled><svg class="ic" aria-hidden="true"><use href="#i-split"/></svg> Mulai pisahkan</button><button class="btn" data-batal hidden><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg> Batal</button></div>
+      <p class="status" data-status role="status"></p>
+      <div class="bar" data-barpisah hidden><div><i></i></div><small></small></div></div></section>
+  <section class="langkah" data-hasil hidden><h2><span class="no">3</span>Hasil</h2>
+    <p class="mut kecil" style="margin:0">Dengarkan tiap track. Lagu asli tetap disimpan tetapi dibisukan.</p>
+    <div class="tumpuk" style="gap:8px" data-stems></div>
+    <div class="baris"><button class="btn utama" data-simpan><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg> Simpan ke lagu</button><span class="mut kecil" data-ringkas></span></div></section>
+  <footer data-kredit></footer>
+</main>
+<script type="module" src="./js/pisah.js"></script>
+</body>
+</html>
